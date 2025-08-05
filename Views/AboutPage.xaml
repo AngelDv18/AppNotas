@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Notas.Views.AboutPage"
+             Title="About me"
+             BackgroundColor="{AppThemeBinding Light='#0a0a0a', Dark='#000000'}">
+
+    <!-- Background con efectos -->
+    <Grid>
+        <!-- Gradiente de fondo animado -->
+        <BoxView>
+            <BoxView.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#1a1a2e" Offset="0.0" />
+                    <GradientStop Color="#16213e" Offset="0.3" />
+                    <GradientStop Color="#0f3460" Offset="0.7" />
+                    <GradientStop Color="#533483" Offset="1.0" />
+                </LinearGradientBrush>
+            </BoxView.Background>
+        </BoxView>
+
+        <!-- Partículas decorativas de fondo -->
+        <Grid>
+            <Ellipse Fill="LightGreen" 
+                     WidthRequest="200" 
+                     HeightRequest="200"
+                     HorizontalOptions="Start"
+                     VerticalOptions="Start"
+                     Margin="-100,-50,0,0" />
+            <Ellipse Fill="#00d4ff15" 
+                     WidthRequest="300" 
+                     HeightRequest="300"
+                     HorizontalOptions="End"
+                     VerticalOptions="Center"
+                     Margin="0,0,-150,0" />
+            <Ellipse Fill="Red" 
+                     WidthRequest="150" 
+                     HeightRequest="150"
+                     HorizontalOptions="Center"
+                     VerticalOptions="End"
+                     Margin="0,0,0,-75" />
+        </Grid>
+
+        <ScrollView>
+            <VerticalStackLayout Padding="30,40" Spacing="35">
+
+                <!-- Card principal con efecto glassmorphism -->
+                <Frame BackgroundColor="Transparent" 
+                       BorderColor="Transparent"
+                       Padding="0"
+                       HasShadow="False">
+                    <Border StrokeThickness="1"
+                            Stroke="{AppThemeBinding Light='#ffffff20', Dark='#ffffff15'}"
+                            StrokeShape="RoundRectangle 24">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="LightGreen" Offset="0.0" />
+                                <GradientStop Color="LightGreen" Offset="1.0" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+
+                        <!-- Contenido principal -->
+                        <VerticalStackLayout Padding="35,40" Spacing="25">
+
+                            <!-- Avatar con efectos múltiples -->
+                            <Grid HorizontalOptions="Center" WidthRequest="140" HeightRequest="140">
+                                <!-- Anillo exterior animado -->
+                                <Ellipse Fill="Transparent"
+                                         Stroke="#00d4ff"
+                                         StrokeThickness="3"
+                                         WidthRequest="140"
+                                         HeightRequest="140">
+                                    <Ellipse.Shadow>
+                                        <Shadow Brush="#00d4ff" 
+                                                Offset="0,0" 
+                                                Radius="20" 
+                                                Opacity="0.6" />
+                                    </Ellipse.Shadow>
+                                </Ellipse>
+
+                                <!-- Anillo medio -->
+                                <Ellipse Fill="Transparent"
+                                         Stroke="#ff006e"
+                                         StrokeThickness="2"
+                                         WidthRequest="120"
+                                         HeightRequest="120">
+                                    <Ellipse.Shadow>
+                                        <Shadow Brush="#ff006e" 
+                                                Offset="0,0" 
+                                                Radius="15" 
+                                                Opacity="0.4" />
+                                    </Ellipse.Shadow>
+                                </Ellipse>
+
+                                <!-- Imagen principal -->
+                                <Border StrokeShape="Ellipse" 
+                                        StrokeThickness="0"
+                                        WidthRequest="100" 
+                                        HeightRequest="100">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#00d4ff" Offset="0.0" />
+                                            <GradientStop Color="#ff006e" Offset="1.0" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <Image Source="dotnet_bot.png"
+                                           Aspect="AspectFill">
+                                        <Image.Shadow>
+                                            <Shadow Brush="Black" 
+                                                    Offset="0,8" 
+                                                    Radius="25" 
+                                                    Opacity="0.8" />
+                                        </Image.Shadow>
+                                    </Image>
+                                </Border>
+                            </Grid>
+
+                            <!-- Título con efectos tipográficos -->
+                            <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                                <Label Text="NOTES"
+                                       FontSize="42"
+                                       FontAttributes="Bold"
+                                       HorizontalOptions="Center"
+                                       TextColor="White"
+                                       FontFamily="Arial">
+                                    <Label.Shadow>
+                                        <Shadow Brush="#00d4ff" 
+                                                Offset="0,0" 
+                                                Radius="10" 
+                                                Opacity="0.8" />
+                                    </Label.Shadow>
+                                </Label>
+
+                                <!-- Línea decorativa -->
+                                <BoxView HeightRequest="3" 
+                                         WidthRequest="80"
+                                         HorizontalOptions="Center">
+                                    <BoxView.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                            <GradientStop Color="#00d4ff" Offset="0.0" />
+                                            <GradientStop Color="#ff006e" Offset="0.5" />
+                                            <GradientStop Color="#00d4ff" Offset="1.0" />
+                                        </LinearGradientBrush>
+                                    </BoxView.Background>
+                                </BoxView>
+                            </VerticalStackLayout>
+
+                            <!-- Badge de versión -->
+                            <Border StrokeShape="RoundRectangle 20"
+                                    StrokeThickness="1"
+                                    Stroke="LightGreen"
+                                    HorizontalOptions="Center"
+                                    Padding="16,8">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Color="#f15" Offset="0.0" />
+                                        <GradientStop Color="#f08" Offset="1.0" />
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <Label Text="VERSIÓN 1.0 • BETA"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       TextColor="#00d4ff"
+                                        />
+                            </Border>
+
+                            <!-- Descripción elegante -->
+                            <VerticalStackLayout Spacing="15">
+                                <Label Text="Premium Experiences"
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="White"
+                                       HorizontalOptions="Center" />
+
+                                <Label Text="Esta aplicación representa la evolución de la productividad digital. Construida meticulosamente con XAML y C# utilizando la potencia de .NET MAUI, combina diseño vanguardista con funcionalidad sin límites.
+                                       
+                                        This app represents the evolution of digital productivity. Meticulously built with XAML and C# using the power of .NET MAUI, it combines cutting-edge design with limitless functionality."
+                                       FontSize="16"
+                                       TextColor="#ffffffcc"
+                                       HorizontalTextAlignment="Center"
+                                       LineHeight="1.6"
+                                       Margin="10,0" />
+                            </VerticalStackLayout>
+
+                            <!-- Features destacados -->
+                            <Grid ColumnDefinitions="*,*,*" 
+                                  RowDefinitions="Auto,Auto" 
+                                  ColumnSpacing="15" 
+                                  RowSpacing="15"
+                                  Margin="0,10">
+
+                                <!-- Feature 1 -->
+                                <Border Grid.Column="0" Grid.Row="0"
+                                        StrokeShape="RoundRectangle 12"
+                                        StrokeThickness="1"
+                                        Stroke="Red"
+                                        Padding="12,10">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#00d4ff20" Offset="0.0" />
+                                            <GradientStop Color="#00d4ff05" Offset="1.0" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <VerticalStackLayout Spacing="5">
+                                        <Label Text="⚡" FontSize="20" HorizontalOptions="Center" />
+                                        <Label Text="Ultra fast" 
+                                               FontSize="12" 
+                                               FontAttributes="Bold"
+                                               TextColor="White"
+                                               HorizontalOptions="Center" />
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <!-- Feature 2 -->
+                                <Border Grid.Column="1" Grid.Row="0"
+                                        StrokeShape="RoundRectangle 12"
+                                        StrokeThickness="1"
+                                        Stroke="LightGreen"
+                                        Padding="12,10">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#ff006e20" Offset="0.0" />
+                                            <GradientStop Color="#ff006e05" Offset="1.0" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <VerticalStackLayout Spacing="5">
+                                        <Label Text="🛡️" FontSize="20" HorizontalOptions="Center" />
+                                        <Label Text="Sure" 
+                                               FontSize="12" 
+                                               FontAttributes="Bold"
+                                               TextColor="White"
+                                               HorizontalOptions="Center" />
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <!-- Feature 3 -->
+                                <Border Grid.Column="2" Grid.Row="0"
+                                        StrokeShape="RoundRectangle 12"
+                                        StrokeThickness="1"
+                                        Stroke="Aqua"
+                                        Padding="12,10">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#f20" Offset="0.0" />
+                                            <GradientStop Color="Aqua" Offset="1.0" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <VerticalStackLayout Spacing="5">
+                                        <Label Text="🎨" FontSize="20" HorizontalOptions="Center" />
+                                        <Label Text="Elegant" 
+                                               FontSize="12" 
+                                               FontAttributes="Bold"
+                                               TextColor="White"
+                                               HorizontalOptions="Center" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </Grid>
+
+                            <!-- Botón CTA mejorado -->
+                            <Button Text="LEARN MORE..."
+                                    Clicked="LearnMore_Clicked"
+                                    FontAttributes="Bold"
+                                    FontSize="16"
+                                    TextColor="White"
+                                    Margin="20,15,20,0"
+                                    HeightRequest="55">
+                                <Button.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Color="#00d4ff" Offset="0.0" />
+                                        <GradientStop Color="#0099cc" Offset="0.5" />
+                                        <GradientStop Color="#ff006e" Offset="1.0" />
+                                    </LinearGradientBrush>
+                                </Button.Background>
+                                <Button.Shadow>
+                                    <Shadow Brush="#00d4ff" 
+                                            Offset="0,8" 
+                                            Radius="20" 
+                                            Opacity="0.4" />
+                                </Button.Shadow>
+                            </Button>
+
+                        </VerticalStackLayout>
+                    </Border>
+                </Frame>
+
+                <!-- Footer minimalista -->
+                <VerticalStackLayout Spacing="10" Margin="0,20,0,0">
+                    <BoxView HeightRequest="1" 
+                             BackgroundColor="LightGreen"
+                             Margin="40,0" />
+                    <Label Text="© 2025 • Made With 💜 and in .NET MAUI" 
+                           FontSize="12"
+                           TextColor="LightGreen"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
